@@ -818,15 +818,17 @@ section.reveal{margin-bottom:86px}
 .frame-body h3{color:#0d5b63}
 .frame-desc{color:#3f6e72}
 .frame-btn,.detail-content .cat-btn,.more-btn{
-  background:url('assets/ip/brush-btn.webp') center/100% 100% no-repeat;
-  border:none;border-radius:0;box-shadow:none;color:#fff;
-  text-shadow:0 1.5px 3px rgba(0,45,55,.52);letter-spacing:.05em;
-  filter:drop-shadow(0 3px 4px rgba(10,80,84,.24));
-  transition:transform .2s cubic-bezier(.34,1.56,.64,1),filter .2s;
+  background:#1a97a0;
+  border:none;border-radius:999px;box-shadow:0 5px 0 rgba(13,92,100,.28);color:#fff;
+  text-shadow:0 1.5px 3px rgba(0,45,55,.4);letter-spacing:.05em;
+  filter:none;
+  transition:transform .2s cubic-bezier(.34,1.56,.64,1),background .2s,box-shadow .2s;
 }
 .frame-btn{min-width:116px;height:50px;padding:0 18px;font-size:13px}
-.frame-btn:hover,.detail-content .cat-btn:hover,.more-btn:hover{transform:translateY(-3px) rotate(-1.5deg) scale(1.04);background-color:transparent;box-shadow:none;filter:drop-shadow(0 7px 7px rgba(10,80,84,.3))}
-.frame-btn:active,.detail-content .cat-btn:active,.more-btn:active{transform:translateY(1px) scale(.99)}
+.frame-btn:hover,.detail-content .cat-btn:hover,.more-btn:hover{transform:translateY(-3px) rotate(-1.5deg) scale(1.04);background:#12717a;box-shadow:0 7px 0 rgba(13,92,100,.3);filter:none}
+.frame-btn:active,.detail-content .cat-btn:active,.more-btn:active{transform:translateY(1px) scale(.99);background:#0e6069}
+.more-btn.on{background:#63b9b4;box-shadow:0 5px 0 rgba(13,92,100,.2)}   /* 展开态:减淡 */
+.more-btn.on:hover{background:#4eaeaa}
 .frame-btn.alt,.detail-content .cat-btn.alt{
   background:#fff8e8;border:2.5px solid var(--teal);color:#0d6068;
   border-radius:16px 13px 18px 12px/13px 18px 12px 16px;text-shadow:none;
@@ -1550,6 +1552,10 @@ body::before{display:none!important}
 /* V11.2a 主角舞台整体穿透，但 rig 本体可点(否则 pointerdown 落不到戳一戳监听上) */
 .hero .ip-stage{pointer-events:none}
 .hero .ip-rig{pointer-events:auto}
+/* V11.3 修复:opacity:0 的反应视频在 GPU 合成时仍会画出淡淡图层边框，
+   用 visibility:hidden 彻底跳过绘制;并统一反应小人尺寸(略小于立绘) */
+.ip-react{visibility:hidden;transform-origin:50% 100%;transform:scale(.92)}
+.ip-rig.reacting .ip-react.playing{visibility:visible;opacity:1}
 
 </style>
 <link rel="icon" href="data:,">
@@ -1709,9 +1715,9 @@ body::before{display:none!important}
       <div class="group" id="works-01">
         <div class="group-title">动态影像短片 <small>3 items · AE/</small></div>
         <div class="grid">
-          <div class="card"><div class="card-media"><video src="AE/可口可乐.mp4#t=0.1" preload="metadata" muted playsinline></video><span class="card-tag">VIDEO</span><span class="card-open play" data-open="1" data-kind="video" data-src="AE/可口可乐.mp4" data-name="可口可乐.mp4"><i><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg></i></span></div><div class="card-cap"><span>可口可乐.mp4</span><em>MP4</em><span class="preview-only" aria-label="仅预览">仅预览</span></div></div>
-          <div class="card"><div class="card-media"><video src="AE/分水油纸伞.mp4#t=0.1" preload="metadata" muted playsinline></video><span class="card-tag">VIDEO</span><span class="card-open play" data-open="1" data-kind="video" data-src="AE/分水油纸伞.mp4" data-name="分水油纸伞.mp4"><i><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg></i></span></div><div class="card-cap"><span>分水油纸伞.mp4</span><em>MP4</em><span class="preview-only" aria-label="仅预览">仅预览</span></div></div>
-          <div class="card"><div class="card-media"><video src="AE/动态壁纸.mp4#t=0.1" preload="metadata" muted playsinline></video><span class="card-tag">VIDEO</span><span class="card-open play" data-open="1" data-kind="video" data-src="AE/动态壁纸.mp4" data-name="动态壁纸.mp4"><i><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg></i></span></div><div class="card-cap"><span>动态壁纸.mp4</span><em>MP4</em><span class="preview-only" aria-label="仅预览">仅预览</span></div></div>
+          <div class="card"><div class="card-media"><video src="AE/可口可乐.mp4#t=0.1" poster="assets/ip/posters/p06.webp" preload="none" muted playsinline></video><span class="card-tag">VIDEO</span><span class="card-open play" data-open="1" data-kind="video" data-src="AE/可口可乐.mp4" data-name="可口可乐.mp4"><i><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg></i></span></div><div class="card-cap"><span>可口可乐.mp4</span><em>MP4</em><span class="preview-only" aria-label="仅预览">仅预览</span></div></div>
+          <div class="card"><div class="card-media"><video src="AE/分水油纸伞.mp4#t=0.1" poster="assets/ip/posters/p01.webp" preload="none" muted playsinline></video><span class="card-tag">VIDEO</span><span class="card-open play" data-open="1" data-kind="video" data-src="AE/分水油纸伞.mp4" data-name="分水油纸伞.mp4"><i><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg></i></span></div><div class="card-cap"><span>分水油纸伞.mp4</span><em>MP4</em><span class="preview-only" aria-label="仅预览">仅预览</span></div></div>
+          <div class="card"><div class="card-media"><video src="AE/动态壁纸.mp4#t=0.1" poster="assets/ip/posters/p05.webp" preload="none" muted playsinline></video><span class="card-tag">VIDEO</span><span class="card-open play" data-open="1" data-kind="video" data-src="AE/动态壁纸.mp4" data-name="动态壁纸.mp4"><i><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg></i></span></div><div class="card-cap"><span>动态壁纸.mp4</span><em>MP4</em><span class="preview-only" aria-label="仅预览">仅预览</span></div></div>
         </div>
       </div>
       <details class="prompt">
@@ -1731,8 +1737,8 @@ body::before{display:none!important}
       <div class="group" id="works-02">
         <div class="group-title">实时渲染与场景短片 <small>2 items · UE/</small></div>
         <div class="grid">
-                    <div class="card"><div class="card-media"><video src="UE/SpaceStation.mp4#t=0.1" preload="metadata" muted playsinline></video><span class="card-tag">VIDEO · 太空舱场景</span><span class="card-open play" data-open="1" data-kind="video" data-src="UE/SpaceStation.mp4" data-name="SpaceStation.mp4"><i><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg></i></span></div><div class="card-cap"><span>SpaceStation.mp4</span><em>MP4</em><span class="preview-only" aria-label="仅预览">仅预览</span></div></div>
-          <div class="card"><div class="card-media"><video src="UE/_preview/UE-赛车.mp4#t=0.1" preload="metadata" muted playsinline></video><span class="card-tag">在线预览</span><span class="card-open play" data-open="1" data-kind="video" data-src="UE/_preview/UE-赛车.mp4" data-name="UE-赛车.mp4"><i><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg></i></span></div><div class="card-cap"><span>UE-赛车.mp4</span><em>MP4</em><span class="preview-only" aria-label="仅预览">仅预览</span></div></div>
+                    <div class="card"><div class="card-media"><video src="UE/SpaceStation.mp4#t=0.1" poster="assets/ip/posters/p07.webp" preload="none" muted playsinline></video><span class="card-tag">VIDEO · 太空舱场景</span><span class="card-open play" data-open="1" data-kind="video" data-src="UE/SpaceStation.mp4" data-name="SpaceStation.mp4"><i><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg></i></span></div><div class="card-cap"><span>SpaceStation.mp4</span><em>MP4</em><span class="preview-only" aria-label="仅预览">仅预览</span></div></div>
+          <div class="card"><div class="card-media"><video src="UE/_preview/UE-赛车.mp4#t=0.1" poster="assets/ip/posters/p02.webp" preload="none" muted playsinline></video><span class="card-tag">在线预览</span><span class="card-open play" data-open="1" data-kind="video" data-src="UE/_preview/UE-赛车.mp4" data-name="UE-赛车.mp4"><i><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg></i></span></div><div class="card-cap"><span>UE-赛车.mp4</span><em>MP4</em><span class="preview-only" aria-label="仅预览">仅预览</span></div></div>
         </div>
       </div>
       <details class="prompt">
@@ -1751,13 +1757,13 @@ body::before{display:none!important}
       <div class="group" id="works-03">
         <div class="group-title">《枫香谷》游戏流程 <small>1 items · Unity引擎/枫香谷/</small></div>
         <div class="grid">
-          <div class="card" data-game="1"><div class="card-media"><video src="Unity引擎/枫香谷/枫香谷_游戏流程.mp4#t=0.1" preload="metadata" muted playsinline></video><span class="card-tag">VIDEO · 枫香谷游戏流程</span><span class="card-open play" data-open="1" data-kind="video" data-src="Unity引擎/枫香谷/枫香谷_游戏流程.mp4" data-name="枫香谷_游戏流程.mp4"><i><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg></i></span></div><div class="card-cap"><span>枫香谷_游戏流程.mp4</span><em>MP4</em><span class="preview-only" aria-label="仅预览">仅预览</span></div><a class="card-try" data-ext href="https://pan.baidu.com/s/1v3FFm0znxAVctPAz1-NVcQ?pwd=ptj2" target="_blank" rel="noopener noreferrer" aria-label="在百度网盘试玩枫香谷(提取码 ptj2)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>试玩《枫香谷》· 百度网盘</span><small>提取码 ptj2</small></a></div>
+          <div class="card" data-game="1"><div class="card-media"><video src="Unity引擎/枫香谷/枫香谷_游戏流程.mp4#t=0.1" poster="assets/ip/posters/p16.webp" preload="none" muted playsinline></video><span class="card-tag">VIDEO · 枫香谷游戏流程</span><span class="card-open play" data-open="1" data-kind="video" data-src="Unity引擎/枫香谷/枫香谷_游戏流程.mp4" data-name="枫香谷_游戏流程.mp4"><i><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg></i></span></div><div class="card-cap"><span>枫香谷_游戏流程.mp4</span><em>MP4</em><span class="preview-only" aria-label="仅预览">仅预览</span></div><a class="card-try" data-ext href="https://pan.baidu.com/s/1v3FFm0znxAVctPAz1-NVcQ?pwd=ptj2" target="_blank" rel="noopener noreferrer" aria-label="在百度网盘试玩枫香谷(提取码 ptj2)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>试玩《枫香谷》· 百度网盘</span><small>提取码 ptj2</small></a></div>
         </div>
       </div>
       <div class="group">
         <div class="group-title">AIGC-unity 小游戏 <small>1 items · Unity引擎/AIGC-unity/</small></div>
         <div class="grid">
-          <div class="card"><div class="card-media"><video src="Unity引擎/AIGC-unity/小游戏-碎梦岛.mp4#t=0.1" preload="metadata" muted playsinline></video><span class="card-tag">VIDEO</span><span class="card-open play" data-open="1" data-kind="video" data-src="Unity引擎/AIGC-unity/小游戏-碎梦岛.mp4" data-name="小游戏-碎梦岛.mp4"><i><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg></i></span></div><div class="card-cap"><span>小游戏-碎梦岛.mp4</span><em>MP4</em><span class="preview-only" aria-label="仅预览">仅预览</span></div></div>
+          <div class="card"><div class="card-media"><video src="Unity引擎/AIGC-unity/小游戏-碎梦岛.mp4#t=0.1" poster="assets/ip/posters/p03.webp" preload="none" muted playsinline></video><span class="card-tag">VIDEO</span><span class="card-open play" data-open="1" data-kind="video" data-src="Unity引擎/AIGC-unity/小游戏-碎梦岛.mp4" data-name="小游戏-碎梦岛.mp4"><i><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg></i></span></div><div class="card-cap"><span>小游戏-碎梦岛.mp4</span><em>MP4</em><span class="preview-only" aria-label="仅预览">仅预览</span></div></div>
         </div>
       </div>
       <details class="prompt">
@@ -1776,26 +1782,26 @@ body::before{display:none!important}
       <div class="group" id="works-04">
         <div class="group-title">AIGC 视频 <small>4 items · 剪辑类/AIGC视频/</small></div>
         <div class="grid">
-          <div class="card"><div class="card-media"><video src="剪辑类/AIGC视频/_preview/天津宣传.mp4#t=0.1" preload="metadata" muted playsinline></video><span class="card-tag">在线预览</span><span class="card-open play" data-open="1" data-kind="video" data-src="剪辑类/AIGC视频/_preview/天津宣传.mp4" data-name="天津宣传.mp4"><i><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg></i></span></div><div class="card-cap"><span>天津宣传.mp4</span><em>MP4</em><span class="preview-only" aria-label="仅预览">仅预览</span></div></div>
-          <div class="card"><div class="card-media"><video src="剪辑类/AIGC视频/_preview/第25小时.mp4#t=0.1" preload="metadata" muted playsinline></video><span class="card-tag">在线预览</span><span class="card-open play" data-open="1" data-kind="video" data-src="剪辑类/AIGC视频/_preview/第25小时.mp4" data-name="第25小时.mp4"><i><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg></i></span></div><div class="card-cap"><span>第25小时.mp4</span><em>MP4</em><span class="preview-only" aria-label="仅预览">仅预览</span></div></div>
-          <div class="card"><div class="card-media"><video src="剪辑类/AIGC视频/_preview/顺风的耳朵.mp4#t=0.1" preload="metadata" muted playsinline></video><span class="card-tag">在线预览</span><span class="card-open play" data-open="1" data-kind="video" data-src="剪辑类/AIGC视频/_preview/顺风的耳朵.mp4" data-name="顺风的耳朵.mp4"><i><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg></i></span></div><div class="card-cap"><span>顺风的耳朵.mp4</span><em>MP4</em><span class="preview-only" aria-label="仅预览">仅预览</span></div></div>
-          <div class="card is-extra"><div class="card-media"><video src="剪辑类/AIGC视频/_preview/24节气.mp4#t=0.1" preload="metadata" muted playsinline></video><span class="card-tag">在线预览</span><span class="card-open play" data-open="1" data-kind="video" data-src="剪辑类/AIGC视频/_preview/24节气.mp4" data-name="24节气.mp4"><i><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg></i></span></div><div class="card-cap"><span>24节气.mp4</span><em>MP4</em><span class="preview-only" aria-label="仅预览">仅预览</span></div></div>
+          <div class="card"><div class="card-media"><video src="剪辑类/AIGC视频/_preview/天津宣传.mp4#t=0.1" poster="assets/ip/posters/p04.webp" preload="none" muted playsinline></video><span class="card-tag">在线预览</span><span class="card-open play" data-open="1" data-kind="video" data-src="剪辑类/AIGC视频/_preview/天津宣传.mp4" data-name="天津宣传.mp4"><i><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg></i></span></div><div class="card-cap"><span>天津宣传.mp4</span><em>MP4</em><span class="preview-only" aria-label="仅预览">仅预览</span></div></div>
+          <div class="card"><div class="card-media"><video src="剪辑类/AIGC视频/_preview/第25小时.mp4#t=0.1" poster="assets/ip/posters/p08.webp" preload="none" muted playsinline></video><span class="card-tag">在线预览</span><span class="card-open play" data-open="1" data-kind="video" data-src="剪辑类/AIGC视频/_preview/第25小时.mp4" data-name="第25小时.mp4"><i><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg></i></span></div><div class="card-cap"><span>第25小时.mp4</span><em>MP4</em><span class="preview-only" aria-label="仅预览">仅预览</span></div></div>
+          <div class="card"><div class="card-media"><video src="剪辑类/AIGC视频/_preview/顺风的耳朵.mp4#t=0.1" poster="assets/ip/posters/p09.webp" preload="none" muted playsinline></video><span class="card-tag">在线预览</span><span class="card-open play" data-open="1" data-kind="video" data-src="剪辑类/AIGC视频/_preview/顺风的耳朵.mp4" data-name="顺风的耳朵.mp4"><i><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg></i></span></div><div class="card-cap"><span>顺风的耳朵.mp4</span><em>MP4</em><span class="preview-only" aria-label="仅预览">仅预览</span></div></div>
+          <div class="card is-extra"><div class="card-media"><video src="剪辑类/AIGC视频/_preview/24节气.mp4#t=0.1" poster="assets/ip/posters/p10.webp" preload="none" muted playsinline></video><span class="card-tag">在线预览</span><span class="card-open play" data-open="1" data-kind="video" data-src="剪辑类/AIGC视频/_preview/24节气.mp4" data-name="24节气.mp4"><i><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg></i></span></div><div class="card-cap"><span>24节气.mp4</span><em>MP4</em><span class="preview-only" aria-label="仅预览">仅预览</span></div></div>
         </div>
         <div class="more-wrap"><button class="more-btn" type="button" data-hidden="1">显示全部 1 个</button></div>
       </div>
       <div class="group">
         <div class="group-title">信息流广告 <small>2 items · 剪辑类/信息流/</small></div>
         <div class="grid">
-          <div class="card"><div class="card-media"><video src="剪辑类/信息流/_preview/信息流1.mp4#t=0.1" preload="metadata" muted playsinline></video><span class="card-tag">在线预览</span><span class="card-open play" data-open="1" data-kind="video" data-src="剪辑类/信息流/_preview/信息流1.mp4" data-name="信息流1.mp4"><i><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg></i></span></div><div class="card-cap"><span>信息流1.mp4</span><em>MP4</em><span class="preview-only" aria-label="仅预览">仅预览</span></div></div>
-          <div class="card"><div class="card-media"><video src="剪辑类/信息流/_preview/信息流2.mp4#t=0.1" preload="metadata" muted playsinline></video><span class="card-tag">在线预览</span><span class="card-open play" data-open="1" data-kind="video" data-src="剪辑类/信息流/_preview/信息流2.mp4" data-name="信息流2.mp4"><i><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg></i></span></div><div class="card-cap"><span>信息流2.mp4</span><em>MP4</em><span class="preview-only" aria-label="仅预览">仅预览</span></div></div>
+          <div class="card"><div class="card-media"><video src="剪辑类/信息流/_preview/信息流1.mp4#t=0.1" poster="assets/ip/posters/p11.webp" preload="none" muted playsinline></video><span class="card-tag">在线预览</span><span class="card-open play" data-open="1" data-kind="video" data-src="剪辑类/信息流/_preview/信息流1.mp4" data-name="信息流1.mp4"><i><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg></i></span></div><div class="card-cap"><span>信息流1.mp4</span><em>MP4</em><span class="preview-only" aria-label="仅预览">仅预览</span></div></div>
+          <div class="card"><div class="card-media"><video src="剪辑类/信息流/_preview/信息流2.mp4#t=0.1" poster="assets/ip/posters/p12.webp" preload="none" muted playsinline></video><span class="card-tag">在线预览</span><span class="card-open play" data-open="1" data-kind="video" data-src="剪辑类/信息流/_preview/信息流2.mp4" data-name="信息流2.mp4"><i><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg></i></span></div><div class="card-cap"><span>信息流2.mp4</span><em>MP4</em><span class="preview-only" aria-label="仅预览">仅预览</span></div></div>
         </div>
       </div>
       <div class="group">
         <div class="group-title">口播视频 <small>3 items · 剪辑类/口播/</small></div>
         <div class="grid">
-          <div class="card"><div class="card-media"><video src="剪辑类/口播/_preview/商业口播.mp4#t=0.1" preload="metadata" muted playsinline></video><span class="card-tag">在线预览</span><span class="card-open play" data-open="1" data-kind="video" data-src="剪辑类/口播/_preview/商业口播.mp4" data-name="商业口播.mov"><i><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg></i></span></div><div class="card-cap"><span>商业口播.mov</span><em>MOV</em><span class="preview-only" aria-label="仅预览">仅预览</span></div></div>
-          <div class="card"><div class="card-media"><video src="剪辑类/口播/_preview/美妆口播2.mp4#t=0.1" preload="metadata" muted playsinline></video><span class="card-tag">在线预览</span><span class="card-open play" data-open="1" data-kind="video" data-src="剪辑类/口播/_preview/美妆口播2.mp4" data-name="美妆口播2.mp4"><i><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg></i></span></div><div class="card-cap"><span>美妆口播2.mp4</span><em>MP4</em><span class="preview-only" aria-label="仅预览">仅预览</span></div></div>
-          <div class="card"><div class="card-media"><video src="剪辑类/口播/_preview/美妆口播.mp4#t=0.1" preload="metadata" muted playsinline></video><span class="card-tag">在线预览</span><span class="card-open play" data-open="1" data-kind="video" data-src="剪辑类/口播/_preview/美妆口播.mp4" data-name="美妆口播.mp4"><i><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg></i></span></div><div class="card-cap"><span>美妆口播.mp4</span><em>MP4</em><span class="preview-only" aria-label="仅预览">仅预览</span></div></div>
+          <div class="card"><div class="card-media"><video src="剪辑类/口播/_preview/商业口播.mp4#t=0.1" poster="assets/ip/posters/p13.webp" preload="none" muted playsinline></video><span class="card-tag">在线预览</span><span class="card-open play" data-open="1" data-kind="video" data-src="剪辑类/口播/_preview/商业口播.mp4" data-name="商业口播.mov"><i><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg></i></span></div><div class="card-cap"><span>商业口播.mov</span><em>MOV</em><span class="preview-only" aria-label="仅预览">仅预览</span></div></div>
+          <div class="card"><div class="card-media"><video src="剪辑类/口播/_preview/美妆口播2.mp4#t=0.1" poster="assets/ip/posters/p14.webp" preload="none" muted playsinline></video><span class="card-tag">在线预览</span><span class="card-open play" data-open="1" data-kind="video" data-src="剪辑类/口播/_preview/美妆口播2.mp4" data-name="美妆口播2.mp4"><i><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg></i></span></div><div class="card-cap"><span>美妆口播2.mp4</span><em>MP4</em><span class="preview-only" aria-label="仅预览">仅预览</span></div></div>
+          <div class="card"><div class="card-media"><video src="剪辑类/口播/_preview/美妆口播.mp4#t=0.1" poster="assets/ip/posters/p15.webp" preload="none" muted playsinline></video><span class="card-tag">在线预览</span><span class="card-open play" data-open="1" data-kind="video" data-src="剪辑类/口播/_preview/美妆口播.mp4" data-name="美妆口播.mp4"><i><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg></i></span></div><div class="card-cap"><span>美妆口播.mp4</span><em>MP4</em><span class="preview-only" aria-label="仅预览">仅预览</span></div></div>
         </div>
       </div>
       <details class="prompt">
@@ -2644,7 +2650,7 @@ body::before{display:none!important}
       var grid=m.closest('.group').querySelector('.grid');
       grid.classList.toggle('expanded');
       var on=grid.classList.contains('expanded');
-      m.textContent=on?'收起':'显示全部 '+m.getAttribute('data-hidden')+' 个';
+      m.textContent=on?'收起':'显示全部 '+m.getAttribute('data-hidden')+' 个'; m.classList.toggle('on',on);
       return;
     }
   });
@@ -2699,6 +2705,21 @@ body::before{display:none!important}
   }
   /* 开机小人动画视频本身 */
   var bv = document.getElementById('bootGirl');
+  var jumpStarted = false, jumpUntil = 0;
+  var JUMP_AT = 0.70;            /* 参考视频里「开心跳起」段落起点比例(约 10.55s / 15.07s) */
+  if(bv && bv.tagName === 'VIDEO'){
+    bv.playbackRate = 1.5;       /* 动作更频繁:整段循环加速 1.5 倍 */
+  }
+  function startBootJump(t){
+    if(jumpStarted || !bv || bv.tagName !== 'VIDEO') return;
+    jumpStarted = true;
+    try{
+      if(bv.duration && isFinite(bv.duration)) bv.currentTime = bv.duration * JUMP_AT;
+      bv.playbackRate = 1.15;    /* 跳跃段落放慢一点，看得清 */
+      if(bv.paused) bv.play();
+    }catch(e){}
+    jumpUntil = t + 3200;        /* 保险上限 */
+  }
   var total = imgs.length + 1 + ((bv && bv.tagName === 'VIDEO') ? 1 : 0);   /* +1: 字体 */
   var done = 0;
   if(bv && bv.tagName === 'VIDEO'){
@@ -2760,10 +2781,13 @@ body::before{display:none!important}
     var tgt = targetProgress();
     if(!allLoaded()) tgt = Math.max(tgt, Math.min(0.9, elapsed / 1500));   /* 慢网也有向前爬的进度感 */
     cur += (tgt - cur) * Math.min(1, dt * 7);
+    /* 进度条快完成时让小人正好跳一下(用户要求卡点) */
+    if(!jumpStarted && cur >= 0.97) startBootJump(t);
     var p = Math.min(100, Math.round(cur * 100));
+    if(jumpStarted && t < jumpUntil && p > 96) p = 96;   /* 跳跃期间按住进度条，跳完再放行 */
     if(fill) fill.style.width = p + '%';
     if(pct) pct.textContent = p + '%';
-    if(p >= 100 && (allLoaded() || winLoaded)){
+    if(p >= 100 && (allLoaded() || winLoaded) && (!jumpStarted || t >= jumpUntil)){
       if(!fullSince) fullSince = t;
       if(t - fullSince > 300 && elapsed > 880){ finish(); return; }
     }else if(elapsed > 25000){
